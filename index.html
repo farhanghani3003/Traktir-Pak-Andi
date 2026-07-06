@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Proposal Traktiran Pak Andi 🍔</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:linear-gradient(-45deg,#ff6ec7,#6a11cb,#2575fc,#00d4ff);
+
+background-size:400% 400%;
+
+animation:bg 12s infinite;
+
+overflow:hidden;
+
+}
+
+@keyframes bg{
+
+0%{background-position:0% 50%;}
+
+50%{background-position:100% 50%;}
+
+100%{background-position:0% 50%;}
+
+}
+
+.card{
+
+width:650px;
+
+padding:40px;
+
+background:rgba(255,255,255,.18);
+
+backdrop-filter:blur(12px);
+
+border-radius:30px;
+
+box-shadow:0 0 30px rgba(0,0,0,.3);
+
+text-align:center;
+
+color:white;
+
+}
+
+h1{
+
+font-size:45px;
+
+margin-bottom:20px;
+
+}
+
+p{
+
+font-size:22px;
+
+line-height:1.8;
+
+}
+
+button{
+
+padding:15px 35px;
+
+font-size:22px;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+margin:15px;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+}
+
+#klik{
+
+background:#ff4d6d;
+
+color:white;
+
+}
+
+#yes{
+
+background:#00c853;
+
+color:white;
+
+}
+
+#no{
+
+background:white;
+
+position:absolute;
+
+}
+
+.emoji{
+
+font-size:70px;
+
+animation:naikTurun 1.3s infinite;
+
+}
+
+@keyframes naikTurun{
+
+50%{
+
+transform:translateY(-15px);
+
+}
+
+}
+
+.hati{
+
+position:absolute;
+
+font-size:30px;
+
+animation:jatuh linear infinite;
+
+}
+
+@keyframes jatuh{
+
+0%{
+
+transform:translateY(-100px);
+
+}
+
+100%{
+
+transform:translateY(110vh);
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="emoji">
+
+🍔🍟🥤
+
+</div>
+
+<h1>
+
+Selamat Sore Pak Andi 😁
+
+</h1>
+
+<p>
+
+Saya cuma mau bilang...
+
+<br><br>
+
+<b>TRAKTIR MAKAN DONG PAKKK 😭🙏</b>
+
+<br><br>
+
+Semoga rezekinya semakin lancar dan semakin banyak bonusnya 😂
+
+</p>
+
+<button id="klik">
+
+Klik Aku
+
+</button>
+
+<br>
+
+<h2>
+
+ACC ya Pak?
+
+</h2>
+
+<button id="yes">
+
+IYA 😎
+
+</button>
+
+<button id="no">
+
+GAK DULU
+
+</button>
+
+</div>
+
+<script>
+
+document.getElementById("klik").onclick=function(){
+
+alert("Terima kasih sebelumnya Pak Andi 😁🙏");
+
+}
+
+document.getElementById("yes").onclick=function(){
+
+document.body.innerHTML=
+
+`
+
+<div style="display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;color:white;text-align:center;">
+
+<h1 style="font-size:70px;">🎉 YEAYYYY 🎉</h1>
+
+<h2 style="font-size:45px;">TERIMA KASIH PAK ANDI 😭🙏</h2>
+
+<h3>Semoga rezekinya semakin lancar 🚀</h3>
+
+<h1 style="font-size:120px;">🍔🍟🥤</h1>
+
+</div>
+
+`;
+
+}
+
+var no=document.getElementById("no");
+
+no.addEventListener("mouseover",function(){
+
+var x=Math.random()*(window.innerWidth-150);
+
+var y=Math.random()*(window.innerHeight-80);
+
+no.style.left=x+"px";
+
+no.style.top=y+"px";
+
+});
+
+function buatHati(){
+
+var hati=document.createElement("div");
+
+hati.className="hati";
+
+var emoji=["❤️","🍔","🍟","🥤","💸"];
+
+hati.innerHTML=emoji[Math.floor(Math.random()*emoji.length)];
+
+hati.style.left=Math.random()*100+"vw";
+
+hati.style.animationDuration=(Math.random()*4+3)+"s";
+
+hati.style.fontSize=(Math.random()*30+20)+"px";
+
+document.body.appendChild(hati);
+
+setTimeout(function(){
+
+hati.remove();
+
+},7000);
+
+}
+
+setInterval(buatHati,300);
+
+</script>
+
+</body>
+
+</html>
